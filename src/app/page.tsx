@@ -2,240 +2,171 @@
 
 import { useState } from "react";
 import {
-  ArrowRight,
-  CalendarDays,
-  ChevronDown,
-  MapPin,
-  Plane,
-  Search,
-  SlidersHorizontal,
-  Star,
-  Users,
+  ArrowLeftRight, ArrowRight, BadgeCheck, CalendarDays, ChevronDown,
+  CircleDollarSign, Headphones, Hotel, LockKeyhole, MapPin, Menu,
+  Plane, Search, ShieldCheck, Star, Users, X,
 } from "lucide-react";
-import FlightSearchWidget from "@/components/flight-search-widget";
 
-const hubs = [
-  {
-    code: "NYC",
-    city: "New York",
-    routes: [
-      { destination: "LAX", place: "Los Angeles", price: 184, oldPrice: 318 },
-      { destination: "SFO", place: "San Francisco", price: 207, oldPrice: 289 },
-      { destination: "MIA", place: "Miami", price: 92, oldPrice: 166 },
-    ],
-  },
-  {
-    code: "LAX",
-    city: "Los Angeles",
-    routes: [
-      { destination: "NRT", place: "Tokyo", price: 599, oldPrice: 912 },
-      { destination: "JFK", place: "New York", price: 184, oldPrice: 318 },
-      { destination: "MEX", place: "Mexico City", price: 241, oldPrice: 335 },
-    ],
-  },
-  {
-    code: "MIA",
-    city: "Miami",
-    routes: [
-      { destination: "CUN", place: "Cancún", price: 159, oldPrice: 221 },
-      { destination: "SJU", place: "San Juan", price: 126, oldPrice: 198 },
-      { destination: "JFK", place: "New York", price: 92, oldPrice: 166 },
-    ],
-  },
-  {
-    code: "ORD",
-    city: "Chicago",
-    routes: [
-      { destination: "LHR", place: "London", price: 511, oldPrice: 742 },
-      { destination: "LAX", place: "Los Angeles", price: 178, oldPrice: 274 },
-      { destination: "MIA", place: "Miami", price: 116, oldPrice: 189 },
-    ],
-  },
-  {
-    code: "DFW",
-    city: "Dallas",
-    routes: [
-      { destination: "CDG", place: "Paris", price: 538, oldPrice: 790 },
-      { destination: "LAX", place: "Los Angeles", price: 148, oldPrice: 236 },
-      { destination: "SFO", place: "San Francisco", price: 161, oldPrice: 249 },
-    ],
-  },
-] as const;
+const regions = {
+  Asia: [
+    ["Tokyo","$505","Japan Airlines","https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=82"],
+    ["Singapore","$629","Singapore Airlines","https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=82"],
+    ["Bangkok","$575","Thai Airways","https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=900&q=82"],
+  ],
+  Europe: [
+    ["London","$389","British Airways","https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=82"],
+    ["Paris","$412","Air France","https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=82"],
+    ["Rome","$447","ITA Airways","https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=82"],
+  ],
+  Africa: [
+    ["Cape Town","$698","South African Airways","https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=82"],
+    ["Marrakech","$592","Royal Air Maroc","https://images.unsplash.com/photo-1539020140936-7a2c28e7d0a3?auto=format&fit=crop&w=900&q=82"],
+    ["Cairo","$611","EgyptAir","https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=82"],
+  ],
+  "Latin America": [
+    ["Buenos Aires","$548","LATAM","https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=82"],
+    ["Lima","$418","Avianca","https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=900&q=82"],
+    ["Cancún","$259","American Airlines","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=82"],
+  ],
+  "Middle East": [
+    ["Dubai","$528","Emirates","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
+    ["Doha","$549","Qatar Airways","https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=900&q=82"],
+    ["Tel Aviv","$598","El Al","https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?auto=format&fit=crop&w=900&q=82"],
+  ],
+  "India & ISC": [
+    ["New Delhi","$602","Air India","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=82"],
+    ["Mumbai","$618","Air India","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=82"],
+    ["Colombo","$679","SriLankan Airlines","https://images.unsplash.com/photo-1586861258588-8c6d3c1dc3b4?auto=format&fit=crop&w=900&q=82"],
+  ],
+  Oceania: [
+    ["Sydney","$788","Qantas","https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=82"],
+    ["Melbourne","$812","Qantas","https://images.unsplash.com/photo-1545044846-351ba102b6d5?auto=format&fit=crop&w=900&q=82"],
+    ["Auckland","$749","Air New Zealand","https://images.unsplash.com/photo-1507699622108-4be3abd6959a?auto=format&fit=crop&w=900&q=82"],
+  ],
+  "North America": [
+    ["Miami","$189","American Airlines","https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=82"],
+    ["Vancouver","$227","Air Canada","https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=900&q=82"],
+    ["Honolulu","$368","Hawaiian Airlines","https://images.unsplash.com/photo-1507876466758-bc0fbb7e7ae5?auto=format&fit=crop&w=900&q=82"],
+  ],
+} as const;
 
-function fareUrl(origin: string, destination: string, trip: string) {
-  const params = new URLSearchParams({
-    origin,
-    destination,
-    trip,
-  });
-  return `https://yourdomain.com/search?${params.toString()}`;
-}
+type Region = keyof typeof regions;
 
 export default function Home() {
-  const [activeHub, setActiveHub] = useState("NYC");
-  const [tripType, setTripType] = useState("Round trip");
-  const hub = hubs.find((item) => item.code === activeHub) ?? hubs[0];
-  const tripParam = tripType === "One way" ? "oneway" : tripType === "Multi-city" ? "multicity" : "roundtrip";
+  const [offerVisible, setOfferVisible] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [tripType, setTripType] = useState("Round-Trip");
+  const [region, setRegion] = useState<Region>("Asia");
 
   return (
-    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
-      <header className="nav-shell">
-        <div className="page-container nav">
-          <a href="#" className="brand" aria-label="Skylark home">
-            <span className="brand-mark"><Plane size={18} strokeWidth={2.5} /></span>
+    <main>
+      {offerVisible && (
+        <div className="offer-strip">
+          <span><strong>New travelers save $30</strong> on their first flight quote</span>
+          <a href="#club">Claim offer</a>
+          <button aria-label="Dismiss offer" onClick={() => setOfferVisible(false)}><X size={16}/></button>
+        </div>
+      )}
+
+      <header className="header">
+        <nav className="nav container" aria-label="Main navigation">
+          <a className="brand" href="#top" aria-label="Skylark home">
+            <span className="brand-mark"><Plane size={16} /></span>
             Skylark
           </a>
-          <nav className="nav-links" aria-label="Main navigation">
-            <a href="#deals">Deals</a>
-            <a href="#search">Search</a>
-            <a href="#how-it-works">How it works</a>
-          </nav>
-          <a href="#search" className="nav-cta">Find a flight</a>
-        </div>
+          <div className="nav-links">
+            <a href="#deals">Flights</a><a href="#deals">Hotels</a><a href="#how">Concierge</a><a href="#club">My Trips</a>
+          </div>
+          <div className="nav-actions">
+            <button className="locale" type="button">EN <span>·</span> USD <ChevronDown size={14}/></button>
+            <a className="call-pill" href="tel:+18885852727"><span className="live-dot"/><span><small>Call a Specialist · 24/7</small><strong>888-585-2727</strong></span></a>
+            <button className="menu-button" type="button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}><Menu size={20}/></button>
+          </div>
+        </nav>
+        {menuOpen && <div className="mobile-menu"><a href="#deals">Flights</a><a href="#deals">Hotels</a><a href="#how">Concierge</a><a href="#club">My Trips</a></div>}
       </header>
 
-      <section className="hero-section">
-        <div className="page-container hero-grid">
+      <section className="hero" id="top">
+        <div className="hero-photo" />
+        <div className="hero-overlay" />
+        <div className="container hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">US FLIGHT DEALS</p>
-            <h1>Good trips start with <span>great fares.</span></h1>
-            <p className="hero-description">
-              Handpicked routes, nonstop options, and prices worth packing for.
-            </p>
+            <h1>Unpublished international fares.<br/><span>Booked by humans.</span></h1>
+            <p>Premium routes, flexible terms, and dedicated support from search to takeoff.</p>
+            <div className="trust-line"><span>Save up to 50%</span><i/><span>Avg. $287+ off</span><i/><span><Star size={13} fill="currentColor"/> 4.7/5 from 634K+ reviews</span></div>
           </div>
 
-          <div className="search-card" id="search">
-            <div className="trip-tabs" role="tablist" aria-label="Trip type">
-              {["Round trip", "One way", "Multi-city"].map((type) => (
-                <button
-                  key={type}
-                  className={tripType === type ? "active" : ""}
-                  type="button"
-                  role="tab"
-                  aria-selected={tripType === type}
-                  onClick={() => setTripType(type)}
-                >
-                  {type}
-                </button>
+          <div className="search-card">
+            <div className="search-tabs" role="tablist" aria-label="Trip type">
+              {["Round-Trip","One-Way","Multi-City","Hotels"].map((type) => (
+                <button key={type} type="button" role="tab" aria-selected={tripType === type} className={tripType === type ? "active" : ""} onClick={() => setTripType(type)}>{type}</button>
               ))}
             </div>
-            <div className="search-fields">
-              <button className="search-field" type="button">
-                <MapPin size={18} />
-                <span><small>From</small><strong>{activeHub} · {hub.city}</strong></span>
-              </button>
-              <button className="search-field" type="button">
-                <MapPin size={18} />
-                <span><small>To</small><strong>Anywhere</strong></span>
-              </button>
-              <button className="search-field" type="button">
-                <CalendarDays size={18} />
-                <span><small>Dates</small><strong>Add dates</strong></span>
-              </button>
-              <button className="search-field" type="button">
-                <Users size={18} />
-                <span><small>Travelers</small><strong>1 adult</strong></span>
-                <ChevronDown size={16} />
-              </button>
-              <button className="search-button" type="button" aria-label="Search flights">
-                <Search size={20} />
-              </button>
+            <div className="search-grid">
+              <label className="search-field"><small>From</small><div><MapPin size={17}/><input defaultValue="New York" aria-label="Origin"/></div></label>
+              <label className="search-field"><small>Where to?</small><div><MapPin size={17}/><input placeholder="City or airport" aria-label="Destination"/></div></label>
+              <label className="search-field"><small>Depart</small><div><CalendarDays size={17}/><input type="date" aria-label="Departure date"/></div></label>
+              <label className="search-field"><small>Return</small><div><CalendarDays size={17}/><input type="date" aria-label="Return date"/></div></label>
+              <label className="search-field"><small>Cabin & travelers</small><div><Users size={17}/><select aria-label="Cabin and traveler count"><option>Economy · 1</option><option>Premium · 1</option><option>Business · 1</option></select></div></label>
+              <div className="search-actions"><button className="search-primary"><Search size={17}/>Search fares</button><a className="search-secondary" href="tel:+18885852727"><Headphones size={16}/>Get a live quote</a></div>
             </div>
-            <FlightSearchWidget />
           </div>
         </div>
       </section>
 
-      <section className="deals-section" id="deals">
-        <div className="page-container">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">DEPARTURE HUB</p>
-              <h2>Where are you flying from?</h2>
-            </div>
-            <button className="filter-button" type="button">
-              <SlidersHorizontal size={16} /> Filters
-            </button>
+      <section className="section how" id="how">
+        <div className="container">
+          <div className="section-head"><div><p className="eyebrow">The hybrid advantage</p><h2>Search with confidence.<br/>Book with a person.</h2></div><p>A boutique experience combining smart fare discovery with real airline expertise.</p></div>
+          <div className="bento">
+            {[
+              [<ArrowRight size={20}/>, "Share Your Route", "Search online or call a live specialist. Tell us what matters and what can flex."],
+              [<CircleDollarSign size={20}/>, "Unlock Unpublished Fares", "Receive 30+ custom quotes from private airline contracts and specialist-only inventory."],
+              [<ShieldCheck size={20}/>, "Book Flexibly & Securely", "Pay through encrypted checkout with optional Book Now, Pay Later."],
+            ].map(([icon,title,copy]) => <article className="bento-card" key={String(title)}><span className="bento-icon">{icon}</span><h3>{String(title)}</h3><p>{String(copy)}</p></article>)}
           </div>
+        </div>
+      </section>
 
-          <div className="hub-switcher" role="tablist" aria-label="US departure hub">
-            {hubs.map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                role="tab"
-                aria-selected={activeHub === item.code}
-                className={activeHub === item.code ? "active" : ""}
-                onClick={() => setActiveHub(item.code)}
-              >
-                <strong>{item.code}</strong>
-                <span>{item.city}</span>
-              </button>
-            ))}
+      <section className="section deals" id="deals">
+        <div className="container">
+          <div className="section-head"><div><p className="eyebrow">Curated departures</p><h2>Explore fares by region.</h2></div><p>Representative starting fares. Final availability and terms vary by date.</p></div>
+          <div className="region-tabs" role="tablist" aria-label="Destination region">
+            {(Object.keys(regions) as Region[]).map((name) => <button key={name} type="button" role="tab" aria-selected={region === name} className={region === name ? "active" : ""} onClick={() => setRegion(name)}>{name}</button>)}
           </div>
-
-          <div className="route-grid">
-            {hub.routes.map((route) => (
-              <a
-                key={route.destination}
-                className="route-card"
-                href={fareUrl(activeHub, route.destination, tripParam)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div className="route-card-top">
-                  <span className="route-label">{tripType}</span>
-                  <span className="deal-label">Sample deal</span>
-                </div>
-                <div className="route-main">
-                  <div>
-                    <p>{hub.city}</p>
-                    <strong>{activeHub}</strong>
-                  </div>
-                  <ArrowRight className="route-arrow" size={22} />
-                  <div className="route-destination">
-                    <p>{route.place}</p>
-                    <strong>{route.destination}</strong>
-                  </div>
-                </div>
-                <div className="route-card-footer">
-                  <div>
-                    <span className="old-price">${route.oldPrice}</span>
-                    <span className="new-price">from ${route.price}</span>
-                  </div>
-                  <span className="view-link">View flight <ArrowRight size={15} /></span>
-                </div>
-              </a>
+          <div className="deal-grid">
+            {regions[region].map(([city,price,partner,image]) => (
+              <article className="deal-card" key={city}>
+                <img src={image} alt={`${city} destination`} />
+                <div className="deal-shade"/>
+                <div className="deal-content"><div className="deal-top"><h3>{city}</h3><span>Round trip from {price}</span></div><div className="deal-bottom"><small>{partner} · Partner placeholder</small><button type="button">Request Fare <ArrowRight size={14}/></button></div></div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="trust-section" id="how-it-works">
-        <div className="page-container trust-grid">
-          <div>
-            <p className="eyebrow">WHY SKYLARK</p>
-            <h2>Less searching.<br />More seeing the world.</h2>
-          </div>
-          <div className="trust-features">
-            <article>
-              <span><Star size={19} /></span>
-              <h3>Worth checking</h3>
-              <p>Routes selected for price, timing, and travel demand.</p>
-            </article>
-            <article>
-              <span><CalendarDays size={19} /></span>
-              <h3>Flexible dates</h3>
-              <p>Compare nearby dates and discover smarter departures.</p>
-            </article>
-            <article>
-              <span><Plane size={19} /></span>
-              <h3>One simple search</h3>
-              <p>Move from inspiration to booking in a few clear steps.</p>
-            </article>
-          </div>
+      <section className="section human">
+        <div className="container human-grid">
+          <div className="advisor-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Travel advisor in a bright office"/><div><BadgeCheck size={17}/><span><strong>Verified travel specialist</strong><small>Available now · Placeholder</small></span></div></div>
+          <div className="human-copy"><p className="eyebrow">Human expertise, 24/7</p><h2>Why talk to a real travel agent?</h2><p>Complex itineraries, missed connections, and changing plans deserve more than a search box. Specialists find options and explain the tradeoffs.</p><div className="kpis">{[["2,400+","Live agents"],["10M+","Travelers assisted"],["20+","Years of experience"],["97%","Would recommend"]].map(([value,label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
         </div>
       </section>
+
+      <section className="section reviews">
+        <div className="container"><div className="section-head"><div><p className="eyebrow">Traveler notes</p><h2>Support remembered after the trip.</h2></div></div><div className="review-grid">
+          {[
+            ["My specialist found a better routing and saved our family hours of travel.","LAX → DEL","Air India"],
+            ["The quote was transparent, seats were confirmed, and the agent stayed available through a change.","JFK → LHR","British Airways"],
+            ["Thoughtful options for a complicated multi-city trip, with one clear way to compare them.","SFO → NRT","ANA"],
+          ].map(([copy,route,airline]) => <article className="review-card" key={route}><div className="stars">★★★★★</div><p>“{copy}”</p><div className="reviewer"><div><strong>Verified traveler</strong><small>Agent shoutout · Placeholder</small></div><span>{route}<small>{airline}</small></span></div></article>)}
+        </div><div className="accreditations"><span>BBB</span><span>ARC</span><span>IATAN</span><span>ASTA</span><span>CST</span></div></div>
+      </section>
+
+      <section className="club section" id="club"><div className="container"><div className="club-card"><div><p className="eyebrow">Private fare drops</p><h2>Private Fare Drops,<br/>Sent First</h2><p>Join 2.5M+ travelers receiving carefully selected fares and route ideas.</p></div><form onSubmit={(event) => event.preventDefault()}><div><input type="email" placeholder="Email or mobile" aria-label="Email or mobile"/><button>Join the club <ArrowRight size={15}/></button></div><small>Consent is optional. Unsubscribe anytime.</small></form></div></div></section>
+
+      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><Plane size={16}/></span>Skylark</a><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><a>Tokyo</a><a>London</a><a>Paris</a><a>Mumbai</a></div><div><h4>Airlines & Routes</h4><a>International flights</a><a>Business class</a><a>Multi-city</a><a>Popular routes</a></div><div><h4>Support & Tools</h4><a>Flight search</a><a>Manage trip</a><a>Baggage help</a><a>Contact us</a></div><div><h4>Company & Legal</h4><a>About</a><a>Privacy</a><a>Terms</a><a>Accessibility</a></div></div><div className="container footer-bottom"><span>© 2026 Skylark. All rights reserved.</span><div><button>Cookie Settings</button><button>Do Not Sell or Share</button></div></div></footer>
+
+      <div className="mobile-bar"><a href="tel:+18885852727"><Headphones size={17}/>Call Agent</a><a href="#top"><Search size={17}/>Quick Search</a></div>
     </main>
   );
 }

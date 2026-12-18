@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Skylark | US Flight Deals",
-  description: "Discover cheap US flights and handpicked international deals.",
+  title: "Skylark | International Flights and Human Support",
+  description: "Search transparent international fares with 24/7 live travel specialist support.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
