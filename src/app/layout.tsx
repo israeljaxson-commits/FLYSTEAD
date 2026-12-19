@@ -37,7 +37,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {`(function () {
 window.TPWL_CONFIGURATION = {
 ...(window.TPWL_CONFIGURATION || {}),
-resultsURL: "https://flystead.vercel.app/flights",
 };
 var script = document.createElement("script");
 script.async = true;
