@@ -1,7 +1,7 @@
-FLYSTEAD ASSET SWAP GUIDE
+Flystead Travel ASSET SWAP GUIDE
 
 assets/logo.svg
-Custom FLYSTEAD minimalist logo. 64 x 64 px, scalable SVG.
+Custom Flystead Travel minimalist logo. 64 x 64 px, scalable SVG.
 
 hero-travel.jpg
 Hero photography. Recommended 1800 x 1100 px, landscape.

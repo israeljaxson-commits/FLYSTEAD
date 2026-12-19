@@ -13,8 +13,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Skylark | International Flights and Human Support",
-  description: "Search transparent international fares with 24/7 live travel specialist support.",
+  title: "Flystead Travel | International Flights and Human Support",
+  description: "Flystead Travel helps travelers search transparent international fares with 24/7 live specialist support.",
+  openGraph: {
+    title: "Flystead Travel | International Flights and Human Support",
+    description: "Flystead Travel helps travelers search transparent international fares with 24/7 live specialist support.",
+    url: "https://flysteadtravel.com",
+    siteName: "Flystead Travel",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

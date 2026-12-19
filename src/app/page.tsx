@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import {
-  ArrowLeftRight, ArrowRight, BadgeCheck, CalendarDays, ChevronDown,
-  CircleDollarSign, Headphones, Hotel, LockKeyhole, MapPin, Menu,
+  ArrowRight, BadgeCheck, CalendarDays, ChevronDown,
+  CircleDollarSign, Headphones, MapPin, Menu,
   Plane, Search, ShieldCheck, Star, Users, X,
 } from "lucide-react";
 
@@ -70,9 +70,9 @@ export default function Home() {
 
       <header className="header">
         <nav className="nav container" aria-label="Main navigation">
-          <a className="brand" href="#top" aria-label="Skylark home">
+          <a className="brand" href="#top" aria-label="Flystead Travel home">
             <span className="brand-mark"><Plane size={16} /></span>
-            Skylark
+            Flystead Travel
           </a>
           <div className="nav-links">
             <a href="#deals">Flights</a><a href="#deals">Hotels</a><a href="#how">Concierge</a><a href="#club">My Trips</a>
@@ -119,10 +119,10 @@ export default function Home() {
           <div className="section-head"><div><p className="eyebrow">The hybrid advantage</p><h2>Search with confidence.<br/>Book with a person.</h2></div><p>A boutique experience combining smart fare discovery with real airline expertise.</p></div>
           <div className="bento">
             {[
-              [<ArrowRight size={20}/>, "Share Your Route", "Search online or call a live specialist. Tell us what matters and what can flex."],
-              [<CircleDollarSign size={20}/>, "Unlock Unpublished Fares", "Receive 30+ custom quotes from private airline contracts and specialist-only inventory."],
-              [<ShieldCheck size={20}/>, "Book Flexibly & Securely", "Pay through encrypted checkout with optional Book Now, Pay Later."],
-            ].map(([icon,title,copy]) => <article className="bento-card" key={String(title)}><span className="bento-icon">{icon}</span><h3>{String(title)}</h3><p>{String(copy)}</p></article>)}
+              { icon: <ArrowRight size={20}/>, title: "Share Your Route", copy: "Search online or call a live specialist. Tell us what matters and what can flex." },
+              { icon: <CircleDollarSign size={20}/>, title: "Unlock Unpublished Fares", copy: "Receive 30+ custom quotes from private airline contracts and specialist-only inventory." },
+              { icon: <ShieldCheck size={20}/>, title: "Book Flexibly & Securely", copy: "Pay through encrypted checkout with optional Book Now, Pay Later." },
+            ].map(({ icon, title, copy }) => <article className="bento-card" key={title}><span className="bento-icon">{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}
           </div>
         </div>
       </section>
@@ -138,7 +138,7 @@ export default function Home() {
               <article className="deal-card" key={city}>
                 <img src={image} alt={`${city} destination`} />
                 <div className="deal-shade"/>
-                <div className="deal-content"><div className="deal-top"><h3>{city}</h3><span>Round trip from {price}</span></div><div className="deal-bottom"><small>{partner} · Partner placeholder</small><button type="button">Request Fare <ArrowRight size={14}/></button></div></div>
+                <div className="deal-content"><div className="deal-top"><h3>{city}</h3><span>Round trip from {price}</span></div><div className="deal-bottom"><small>{partner} · Flystead Travel partner</small><button type="button">Request Fare <ArrowRight size={14}/></button></div></div>
               </article>
             ))}
           </div>
@@ -147,7 +147,7 @@ export default function Home() {
 
       <section className="section human">
         <div className="container human-grid">
-          <div className="advisor-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Travel advisor in a bright office"/><div><BadgeCheck size={17}/><span><strong>Verified travel specialist</strong><small>Available now · Placeholder</small></span></div></div>
+          <div className="advisor-photo"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Travel advisor in a bright office"/><div><BadgeCheck size={17}/><span><strong>Flystead Travel specialist</strong><small>Available now · Concierge team</small></span></div></div>
           <div className="human-copy"><p className="eyebrow">Human expertise, 24/7</p><h2>Why talk to a real travel agent?</h2><p>Complex itineraries, missed connections, and changing plans deserve more than a search box. Specialists find options and explain the tradeoffs.</p><div className="kpis">{[["2,400+","Live agents"],["10M+","Travelers assisted"],["20+","Years of experience"],["97%","Would recommend"]].map(([value,label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div></div>
         </div>
       </section>
@@ -158,13 +158,13 @@ export default function Home() {
             ["My specialist found a better routing and saved our family hours of travel.","LAX → DEL","Air India"],
             ["The quote was transparent, seats were confirmed, and the agent stayed available through a change.","JFK → LHR","British Airways"],
             ["Thoughtful options for a complicated multi-city trip, with one clear way to compare them.","SFO → NRT","ANA"],
-          ].map(([copy,route,airline]) => <article className="review-card" key={route}><div className="stars">★★★★★</div><p>“{copy}”</p><div className="reviewer"><div><strong>Verified traveler</strong><small>Agent shoutout · Placeholder</small></div><span>{route}<small>{airline}</small></span></div></article>)}
+          ].map(([copy,route,airline]) => <article className="review-card" key={route}><div className="stars">★★★★★</div><p>“{copy}”</p><div className="reviewer"><div><strong>Verified traveler</strong><small>Flystead Travel traveler</small></div><span>{route}<small>{airline}</small></span></div></article>)}
         </div><div className="accreditations"><span>BBB</span><span>ARC</span><span>IATAN</span><span>ASTA</span><span>CST</span></div></div>
       </section>
 
       <section className="club section" id="club"><div className="container"><div className="club-card"><div><p className="eyebrow">Private fare drops</p><h2>Private Fare Drops,<br/>Sent First</h2><p>Join 2.5M+ travelers receiving carefully selected fares and route ideas.</p></div><form onSubmit={(event) => event.preventDefault()}><div><input type="email" placeholder="Email or mobile" aria-label="Email or mobile"/><button>Join the club <ArrowRight size={15}/></button></div><small>Consent is optional. Unsubscribe anytime.</small></form></div></div></section>
 
-      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><Plane size={16}/></span>Skylark</a><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><a>Tokyo</a><a>London</a><a>Paris</a><a>Mumbai</a></div><div><h4>Airlines & Routes</h4><a>International flights</a><a>Business class</a><a>Multi-city</a><a>Popular routes</a></div><div><h4>Support & Tools</h4><a>Flight search</a><a>Manage trip</a><a>Baggage help</a><a>Contact us</a></div><div><h4>Company & Legal</h4><a>About</a><a>Privacy</a><a>Terms</a><a>Accessibility</a></div></div><div className="container footer-bottom"><span>© 2026 Skylark. All rights reserved.</span><div><button>Cookie Settings</button><button>Do Not Sell or Share</button></div></div></footer>
+      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><Plane size={16}/></span>Flystead Travel</a><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><a>Tokyo</a><a>London</a><a>Paris</a><a>Mumbai</a></div><div><h4>Airlines & Routes</h4><a>International flights</a><a>Business class</a><a>Multi-city</a><a>Popular routes</a></div><div><h4>Support & Tools</h4><a>Flight search</a><a>Manage trip</a><a>Baggage help</a><a href="mailto:concierge@flysteadtravel.com">Contact us</a></div><div><h4>Company & Legal</h4><a>About</a><a>Privacy</a><a>Terms</a><a>Accessibility</a></div></div><div className="container footer-bottom"><span>© 2026 Flystead Travel. All rights reserved.</span><div><button>Cookie Settings</button><button>Do Not Sell or Share</button></div></div></footer>
 
       <div className="mobile-bar"><a href="tel:+18885852727"><Headphones size={17}/>Call Agent</a><a href="#top"><Search size={17}/>Quick Search</a></div>
     </main>

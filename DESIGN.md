@@ -1,7 +1,7 @@
-# FLYSTEAD Design System
+# Flystead Travel Design System
 
 ## Brand
-- Name: FLYSTEAD
+- Name: Flystead Travel
 - Positioning: clear, transparent flight and hotel booking for everyday US travelers
 - Logo: a minimal geometric `F` formed by navy and sky-blue travel paths
 
