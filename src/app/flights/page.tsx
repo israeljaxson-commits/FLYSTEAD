@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import TravelpayoutsFlightWidget from "@/components/travelpayouts-flight-widget";
 
 export const metadata: Metadata = {
   title: "International Flights | Flystead Travel",
@@ -33,7 +32,8 @@ export default function FlightsPage() {
       <section className="flights-widget-section">
         <div className="container">
           <div className="flight-widget-card">
-            <TravelpayoutsFlightWidget />
+            <div id="tpwl-search" className="tpwl-search" aria-label="Flight search" />
+            <div id="tpwl-tickets" className="tpwl-tickets" aria-label="Flight results" />
 
             <div className="flight-concierge-row">
               <div>
@@ -50,9 +50,9 @@ export default function FlightsPage() {
             </div>
 
             <p className="flight-search-note">
-              Online flight searches open with our booking partners to finalize
-              tickets. Custom unpublished quotes are handled directly by
-              Flystead Travel.
+              Online fares are provided by travel partners, with checkout completed
+              on the airline or agency site. Custom unpublished quotes are handled
+              directly by Flystead Travel.
             </p>
           </div>
         </div>

@@ -3,9 +3,9 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, BadgeCheck, CalendarDays, ChevronDown,
-  CircleDollarSign, Headphones, MapPin, Menu,
-  Plane, Search, ShieldCheck, Star, Users, X,
+  ArrowRight, BadgeCheck, ChevronDown,
+  CircleDollarSign, Headphones, Menu,
+  Plane, Search, ShieldCheck, Star, X,
 } from "lucide-react";
 
 const regions = {
@@ -56,18 +56,11 @@ type Region = keyof typeof regions;
 export default function Home() {
   const [offerVisible, setOfferVisible] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [tripType, setTripType] = useState("Round-Trip");
   const [region, setRegion] = useState<Region>("Asia");
   const [localeOpen, setLocaleOpen] = useState(false);
   const [language, setLanguage] = useState("EN");
   const [currency, setCurrency] = useState("USD");
-  const [origin, setOrigin] = useState("New York");
   const [destination, setDestination] = useState("");
-  const [depart, setDepart] = useState("");
-  const [returnDate, setReturnDate] = useState("");
-  const [multiDestination, setMultiDestination] = useState("");
-  const [cabin, setCabin] = useState("Economy · 1");
-  const [formError, setFormError] = useState("");
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [quoteName, setQuoteName] = useState("");
   const [quoteEmail, setQuoteEmail] = useState("");
@@ -80,40 +73,10 @@ export default function Home() {
   const openQuote = (prefillDestination = "", prefillPrice = "") => {
     setDestination(prefillDestination || destination);
     setQuotePrice(prefillPrice);
-    setFormError("");
     setQuoteName("");
     setQuoteEmail("");
     setQuoteSubmitted(false);
     setQuoteOpen(true);
-  };
-
-  const validateAndQuote = () => {
-    const locationLabel = tripType === "Hotels" ? "hotel destination" : "destination";
-    if (!origin.trim()) {
-      setFormError("Please enter your origin or hotel location.");
-      return;
-    }
-    if (tripType !== "Hotels" && !destination.trim()) {
-      setFormError(`Please enter a ${locationLabel}.`);
-      return;
-    }
-    if (!depart) {
-      setFormError(tripType === "Hotels" ? "Please select your check-in date." : "Please select your departure date.");
-      return;
-    }
-    if (tripType === "Round-Trip" && !returnDate) {
-      setFormError("Please select your return date.");
-      return;
-    }
-    if (tripType === "Hotels" && !returnDate) {
-      setFormError("Please select your check-out date.");
-      return;
-    }
-    if (tripType === "Multi-City" && !multiDestination.trim()) {
-      setFormError("Please enter your next destination.");
-      return;
-    }
-    openQuote(destination);
   };
 
   const submitQuote = (event: FormEvent<HTMLFormElement>) => {
@@ -139,7 +102,7 @@ export default function Home() {
             Flystead Travel
           </a>
           <div className="nav-links">
-            <Link href="/flights">Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link>
+            <Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link>
           </div>
           <div className="nav-actions">
             <div className="locale-wrap">
@@ -156,7 +119,7 @@ export default function Home() {
             <button className="menu-button" type="button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}><Menu size={20}/></button>
           </div>
         </nav>
-        {menuOpen && <div className="mobile-menu"><Link href="/flights">Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link></div>}
+        {menuOpen && <div className="mobile-menu"><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link></div>}
       </header>
 
       <section className="hero" id="top">
@@ -170,21 +133,10 @@ export default function Home() {
           </div>
 
           <div className="search-card">
-            <div className="search-tabs" role="tablist" aria-label="Trip type">
-              {["Round-Trip","One-Way","Multi-City","Hotels"].map((type) => (
-                <button key={type} type="button" role="tab" aria-selected={tripType === type} className={tripType === type ? "active" : ""} onClick={() => { setTripType(type); setFormError(""); setDestination(""); if (type === "Hotels") setOrigin("New York"); }}>{type}</button>
-              ))}
-            </div>
-            <div className="search-grid">
-              <label className="search-field"><small>{tripType === "Hotels" ? "Location" : "From"}</small><div><MapPin size={17}/><input value={origin} onChange={(event) => setOrigin(event.target.value)} placeholder={tripType === "Hotels" ? "City or area" : "City or airport"} aria-label={tripType === "Hotels" ? "Hotel location" : "Origin"}/></div></label>
-              <label className="search-field"><small>{tripType === "Hotels" ? "Property or area" : tripType === "Multi-City" ? "First destination" : "Where to?"}</small><div><MapPin size={17}/><input value={destination} onChange={(event) => setDestination(event.target.value)} placeholder={tripType === "Hotels" ? "Hotel, neighborhood or city" : "City or airport"} aria-label="Destination"/></div></label>
-              {tripType === "Multi-City" && <label className="search-field"><small>Next destination</small><div><MapPin size={17}/><input value={multiDestination} onChange={(event) => setMultiDestination(event.target.value)} placeholder="City or airport" aria-label="Next destination"/></div></label>}
-              <label className="search-field"><small>{tripType === "Hotels" ? "Check in" : "Depart"}</small><div><CalendarDays size={17}/><input type="date" value={depart} onChange={(event) => setDepart(event.target.value)} aria-label="Departure date"/></div></label>
-              {tripType !== "One-Way" && tripType !== "Hotels" ? <label className="search-field"><small>{tripType === "Multi-City" ? "Next leg" : "Return"}</small><div><CalendarDays size={17}/><input type="date" value={returnDate} onChange={(event) => setReturnDate(event.target.value)} aria-label="Return or next-leg date"/></div></label> : tripType === "Hotels" ? <label className="search-field"><small>Check out</small><div><CalendarDays size={17}/><input type="date" value={returnDate} onChange={(event) => setReturnDate(event.target.value)} aria-label="Check-out date"/></div></label> : null}
-              <label className="search-field"><small>{tripType === "Hotels" ? "Guests & rooms" : "Cabin & travelers"}</small><div><Users size={17}/><select value={cabin} onChange={(event) => setCabin(event.target.value)} aria-label={tripType === "Hotels" ? "Guest and room count" : "Cabin and traveler count"}>{tripType === "Hotels" ? <><option>2 guests · 1 room</option><option>1 guest · 1 room</option><option>4 guests · 2 rooms</option></> : <><option>Economy · 1</option><option>Premium · 1</option><option>Business · 1</option></>}</select></div></label>
-              <div className="search-actions">              <button type="button" className="search-primary" onClick={validateAndQuote}><Search size={17}/>Search fares</button><button type="button" className="search-secondary" onClick={validateAndQuote}><Headphones size={16}/>Get a live quote</button></div>
-            </div>
-            {formError && <p className="form-error" role="alert">{formError}</p>}
+            <div id="tpwl-search" className="tpwl-search" aria-label="Flight search" />
+            <button type="button" className="search-secondary live-quote-button" onClick={() => openQuote(destination)}>
+              <Headphones size={16}/>Get a live quote
+            </button>
           </div>
         </div>
       </section>
@@ -239,19 +191,19 @@ export default function Home() {
 
       <section className="club section" id="club"><div className="container"><div className="club-card"><div><p className="eyebrow">Private fare drops</p><h2>Private Fare Drops,<br/>Sent First</h2><p>Join 2.5M+ travelers receiving carefully selected fares and route ideas.</p></div><form noValidate onSubmit={(event) => { event.preventDefault(); const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clubEmail.trim()); setClubMessage(valid ? "You're in. Flystead Travel will send your first fare drop soon." : "Please enter a valid email address."); }}><div><input type="email" value={clubEmail} onChange={(event) => { setClubEmail(event.target.value); setClubMessage(""); }} placeholder="Email address" aria-label="Email address"/><button type="submit">Join the club <ArrowRight size={15}/></button></div><small>Consent is optional. Unsubscribe anytime.</small>{clubMessage && <p className={clubMessage.startsWith("You're") ? "club-success" : "club-error"} role="status">{clubMessage}</p>}</form></div></div></section>
 
-      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-mark"><Plane size={16}/></span>Flystead Travel</Link><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><Link href="/destinations/tokyo">Tokyo</Link><Link href="/destinations/london">London</Link><Link href="/destinations/paris">Paris</Link><Link href="/destinations/mumbai">Mumbai</Link></div><div><h4>Airlines & Routes</h4><Link href="/airlines/international-flights">International flights</Link><Link href="/airlines/business-class">Business class</Link><Link href="/airlines/multi-city">Multi-city</Link><Link href="/deals/popular-routes">Popular routes</Link></div><div><h4>Support & Tools</h4><Link href="/flights">Flight search</Link><Link href="/trips">Manage trip</Link><Link href="/support/baggage">Baggage help</Link><a href="mailto:concierge@flysteadtravel.com">Contact us</a></div><div><h4>Company & Legal</h4><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></div></div><div className="container footer-bottom"><span>© 2026 Flystead Travel. All rights reserved.</span><div><button type="button" onClick={() => setLegalModal({ title: "Cookie Settings", copy: "Choose which optional cookies Flystead Travel may use. Essential cookies remain enabled to keep the site secure and functional." })}>Cookie Settings</button><button type="button" onClick={() => setLegalModal({ title: "Do Not Sell or Share", copy: "Your privacy choices are saved locally. Flystead Travel does not sell personal information without consent." })}>Do Not Sell or Share</button></div></div></footer>
+      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-mark"><Plane size={16}/></span>Flystead Travel</Link><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><Link href="/destinations/tokyo">Tokyo</Link><Link href="/destinations/london">London</Link><Link href="/destinations/paris">Paris</Link><Link href="/destinations/mumbai">Mumbai</Link></div><div><h4>Airlines & Routes</h4><Link href="/airlines/international-flights">International flights</Link><Link href="/airlines/business-class">Business class</Link><Link href="/airlines/multi-city">Multi-city</Link><Link href="/deals/popular-routes">Popular routes</Link></div><div><h4>Support & Tools</h4><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flight search</Link><Link href="/trips">Manage trip</Link><Link href="/support/baggage">Baggage help</Link><a href="mailto:concierge@flysteadtravel.com">Contact us</a></div><div><h4>Company & Legal</h4><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></div></div><div className="container footer-bottom"><span>© 2026 Flystead Travel. All rights reserved.</span><div><button type="button" onClick={() => setLegalModal({ title: "Cookie Settings", copy: "Choose which optional cookies Flystead Travel may use. Essential cookies remain enabled to keep the site secure and functional." })}>Cookie Settings</button><button type="button" onClick={() => setLegalModal({ title: "Do Not Sell or Share", copy: "Your privacy choices are saved locally. Flystead Travel does not sell personal information without consent." })}>Do Not Sell or Share</button></div></div></footer>
 
       {quoteOpen && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setQuoteOpen(false); }}>
           <section className="modal-card" role="dialog" aria-modal="true" aria-labelledby="quote-title">
             <button className="modal-close" type="button" aria-label="Close quote request" onClick={() => setQuoteOpen(false)}><X size={18}/></button>
             {quoteSubmitted ? (
-              <div className="quote-success"><BadgeCheck size={34}/><h2 id="quote-title">Quote request received</h2><p>Our Flystead Travel concierge will follow up for <strong>{origin || "your location"} → {destination || "your destination"}</strong>{depart ? `, departing ${depart}` : ""}{returnDate ? ` and returning ${returnDate}` : ""}.</p><button type="button" onClick={() => setQuoteOpen(false)}>Done</button></div>
+              <div className="quote-success"><BadgeCheck size={34}/><h2 id="quote-title">Quote request received</h2><p>Our Flystead Travel concierge will follow up for <strong>{destination || "your destination"}</strong>.</p><button type="button" onClick={() => setQuoteOpen(false)}>Done</button></div>
             ) : (
               <>
                 <p className="eyebrow">Live concierge request</p>
                 <h2 id="quote-title">Get your Flystead Travel quote</h2>
-                <div className="quote-summary"><span>{tripType}</span><strong>{origin || "Origin"} → {destination || "Destination"}</strong><small>{quotePrice ? `Starting at ${quotePrice} · ` : ""}{depart || "Choose departure"}{returnDate ? ` — ${returnDate}` : ""}</small></div>
+                <div className="quote-summary"><span>Flight quote</span><strong>{destination ? `Destination: ${destination}` : "Custom flight route"}</strong><small>{quotePrice ? `Starting at ${quotePrice}` : "Flystead Travel concierge quote"}</small></div>
                 <form onSubmit={submitQuote}>
                   <label><span>Name</span><input value={quoteName} onChange={(event) => setQuoteName(event.target.value)} required placeholder="Your name"/></label>
                   <label><span>Email</span><input type="email" value={quoteEmail} onChange={(event) => setQuoteEmail(event.target.value)} required placeholder="you@example.com"/></label>
@@ -275,7 +227,7 @@ export default function Home() {
         </div>
       )}
 
-      <div className="mobile-bar"><Link href="/concierge"><Headphones size={17}/>Call Agent</Link><Link href="/flights"><Search size={17}/>Quick Search</Link></div>
+      <div className="mobile-bar"><Link href="/concierge"><Headphones size={17}/>Call Agent</Link><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}><Search size={17}/>Quick Search</Link></div>
     </main>
   );
 }

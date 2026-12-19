@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,7 +31,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Script id="tpwl-main" strategy="afterInteractive">
+          {`(function () {
+window.TPWL_CONFIGURATION = {
+...(window.TPWL_CONFIGURATION || {}),
+resultsURL: "https://flystead.vercel.app/flights",
+};
+var script = document.createElement("script");
+script.async = true;
+script.type = "module";
+script.src = "https://tpwidg.com/wl_web/main.js?wl_id=26056";
+document.head.appendChild(script);
+})();`}
+        </Script>
+      </body>
     </html>
   );
 }
