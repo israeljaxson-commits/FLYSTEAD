@@ -102,7 +102,7 @@ export default function Home() {
             Flystead Travel
           </a>
           <div className="nav-links">
-            <Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link>
+            <Link href="/flights">Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link>
           </div>
           <div className="nav-actions">
             <div className="locale-wrap">
@@ -119,7 +119,7 @@ export default function Home() {
             <button className="menu-button" type="button" aria-label="Open menu" onClick={() => setMenuOpen(!menuOpen)}><Menu size={20}/></button>
           </div>
         </nav>
-        {menuOpen && <div className="mobile-menu"><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link></div>}
+        {menuOpen && <div className="mobile-menu"><Link href="/flights">Flights</Link><Link href="/hotels">Hotels</Link><Link href="/concierge">Concierge</Link><Link href="/trips">My Trips</Link></div>}
       </header>
 
       <section className="hero" id="top">
@@ -127,17 +127,11 @@ export default function Home() {
         <div className="hero-overlay" />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <h1>Unpublished international fares.<br/><span>Booked by humans.</span></h1>
-            <p>Premium routes, flexible terms, and dedicated support from search to takeoff.</p>
+            <h1>Flights and stays,<br/><span>made clear.</span></h1>
+            <p>Compare online options or speak with a Flystead Travel specialist for a tailored quote.</p>
             <div className="trust-line"><span>Save up to 50%</span><i/><span>Avg. $287+ off</span><i/><span><Star size={13} fill="currentColor"/> 4.7/5 from 634K+ reviews</span></div>
           </div>
-
-          <div className="search-card">
-            <div id="tpwl-search" className="tpwl-search" aria-label="Flight search" />
-            <button type="button" className="search-secondary live-quote-button" onClick={() => openQuote(destination)}>
-              <Headphones size={16}/>Get a live quote
-            </button>
-          </div>
+          <Link className="homepage-flights-cta" href="/flights"><Plane size={17}/>Search flights</Link>
         </div>
       </section>
 
@@ -191,7 +185,7 @@ export default function Home() {
 
       <section className="club section" id="club"><div className="container"><div className="club-card"><div><p className="eyebrow">Private fare drops</p><h2>Private Fare Drops,<br/>Sent First</h2><p>Join 2.5M+ travelers receiving carefully selected fares and route ideas.</p></div><form noValidate onSubmit={(event) => { event.preventDefault(); const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clubEmail.trim()); setClubMessage(valid ? "You're in. Flystead Travel will send your first fare drop soon." : "Please enter a valid email address."); }}><div><input type="email" value={clubEmail} onChange={(event) => { setClubEmail(event.target.value); setClubMessage(""); }} placeholder="Email address" aria-label="Email address"/><button type="submit">Join the club <ArrowRight size={15}/></button></div><small>Consent is optional. Unsubscribe anytime.</small>{clubMessage && <p className={clubMessage.startsWith("You're") ? "club-success" : "club-error"} role="status">{clubMessage}</p>}</form></div></div></section>
 
-      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-mark"><Plane size={16}/></span>Flystead Travel</Link><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><Link href="/destinations/tokyo">Tokyo</Link><Link href="/destinations/london">London</Link><Link href="/destinations/paris">Paris</Link><Link href="/destinations/mumbai">Mumbai</Link></div><div><h4>Airlines & Routes</h4><Link href="/airlines/international-flights">International flights</Link><Link href="/airlines/business-class">Business class</Link><Link href="/airlines/multi-city">Multi-city</Link><Link href="/deals/popular-routes">Popular routes</Link></div><div><h4>Support & Tools</h4><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}>Flight search</Link><Link href="/trips">Manage trip</Link><Link href="/support/baggage">Baggage help</Link><a href="mailto:concierge@flysteadtravel.com">Contact us</a></div><div><h4>Company & Legal</h4><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></div></div><div className="container footer-bottom"><span>© 2026 Flystead Travel. All rights reserved.</span><div><button type="button" onClick={() => setLegalModal({ title: "Cookie Settings", copy: "Choose which optional cookies Flystead Travel may use. Essential cookies remain enabled to keep the site secure and functional." })}>Cookie Settings</button><button type="button" onClick={() => setLegalModal({ title: "Do Not Sell or Share", copy: "Your privacy choices are saved locally. Flystead Travel does not sell personal information without consent." })}>Do Not Sell or Share</button></div></div></footer>
+      <footer className="footer"><div className="container footer-grid"><div className="footer-brand"><Link className="brand" href="/"><span className="brand-mark"><Plane size={16}/></span>Flystead Travel</Link><p>Thoughtful travel, made clear.</p></div><div><h4>Top Destinations</h4><Link href="/destinations/tokyo">Tokyo</Link><Link href="/destinations/london">London</Link><Link href="/destinations/paris">Paris</Link><Link href="/destinations/mumbai">Mumbai</Link></div><div><h4>Airlines & Routes</h4><Link href="/airlines/international-flights">International flights</Link><Link href="/airlines/business-class">Business class</Link><Link href="/airlines/multi-city">Multi-city</Link><Link href="/deals/popular-routes">Popular routes</Link></div><div><h4>Support & Tools</h4><Link href="/flights">Flight search</Link><Link href="/trips">Manage trip</Link><Link href="/support/baggage">Baggage help</Link><a href="mailto:concierge@flysteadtravel.com">Contact us</a></div><div><h4>Company & Legal</h4><Link href="/about">About</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/accessibility">Accessibility</Link></div></div><div className="container footer-bottom"><span>© 2026 Flystead Travel. All rights reserved.</span><div><button type="button" onClick={() => setLegalModal({ title: "Cookie Settings", copy: "Choose which optional cookies Flystead Travel may use. Essential cookies remain enabled to keep the site secure and functional." })}>Cookie Settings</button><button type="button" onClick={() => setLegalModal({ title: "Do Not Sell or Share", copy: "Your privacy choices are saved locally. Flystead Travel does not sell personal information without consent." })}>Do Not Sell or Share</button></div></div></footer>
 
       {quoteOpen && (
         <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setQuoteOpen(false); }}>
@@ -227,7 +221,7 @@ export default function Home() {
         </div>
       )}
 
-      <div className="mobile-bar"><Link href="/concierge"><Headphones size={17}/>Call Agent</Link><Link href="/flights" onClick={(event) => { event.preventDefault(); window.location.assign("/flights"); }}><Search size={17}/>Quick Search</Link></div>
+      <div className="mobile-bar"><Link href="/concierge"><Headphones size={17}/>Call Agent</Link><Link href="/flights"><Search size={17}/>Quick Search</Link></div>
     </main>
   );
 }
