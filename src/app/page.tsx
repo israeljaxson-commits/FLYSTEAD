@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, ListChecks, MapPin, Search } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, ListChecks, Search } from "lucide-react";
+import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { AFFILIATE_DISCLOSURE } from "@/lib/site";
@@ -11,7 +12,7 @@ const regions = {
   Asia: [
     ["Tokyo","https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=82"],
     ["Singapore","https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=82"],
-    ["Bangkok","https://images.unsplash.com/photo-1504214208698-ea1916a2195a?auto=format&fit=crop&w=900&q=82"],
+    ["Bangkok","https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=82"],
   ],
   Europe: [
     ["London","https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=82"],
@@ -20,33 +21,33 @@ const regions = {
   ],
   Africa: [
     ["Cape Town","https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=82"],
-    ["Marrakech",""],
-    ["Cairo",""],
+    ["Marrakech","https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=82"],
+    ["Cairo","https://images.unsplash.com/photo-1541769740-098e80269166?auto=format&fit=crop&w=900&q=82"],
   ],
   "Latin America": [
     ["Buenos Aires","https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=82"],
     ["Lima","https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=900&q=82"],
-    ["Cancún","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=82"],
+    ["Cancún","https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=900&q=82"],
   ],
   "Middle East": [
     ["Dubai","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
-    ["Doha",""],
-    ["Tel Aviv","https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?auto=format&fit=crop&w=900&q=82"],
+    ["Doha","https://images.unsplash.com/photo-1734764817310-b2d511c9d4ac?auto=format&fit=crop&w=900&q=82"],
+    ["Tel Aviv","https://images.unsplash.com/photo-1500990702037-7620ccb6a60a?auto=format&fit=crop&w=900&q=82"],
   ],
   "India & ISC": [
     ["New Delhi","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=82"],
     ["Mumbai","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=82"],
-    ["Colombo",""],
+    ["Colombo","https://images.unsplash.com/photo-1561212661-fc75694d58f9?auto=format&fit=crop&w=900&q=82"],
   ],
   Oceania: [
     ["Sydney","https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=82"],
     ["Melbourne","https://images.unsplash.com/photo-1545044846-351ba102b6d5?auto=format&fit=crop&w=900&q=82"],
-    ["Auckland",""],
+    ["Auckland","https://images.unsplash.com/photo-1595125990323-885cec5217ff?auto=format&fit=crop&w=900&q=82"],
   ],
   "North America": [
-    ["Miami","https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=82"],
+    ["Miami","https://images.unsplash.com/photo-1774238357104-dbe2b5ad0209?auto=format&fit=crop&w=900&q=82"],
     ["Vancouver","https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=900&q=82"],
-    ["Honolulu",""],
+    ["Honolulu","https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=900&q=82"],
   ],
 } as const;
 
@@ -113,7 +114,7 @@ export default function Home() {
           <div className="deal-grid">
             {regions[region].map(([city, image]) => (
               <article className="deal-card" key={city}>
-                {image && <img src={image} alt="" />}
+                <img src={image} alt="" loading="lazy" />
                 <div className="deal-shade"/>
                 <div className="deal-content deal-content-row"><h3>{city}</h3><Link href="/#top" aria-label={`Search flights to ${city}`}>Search flights <ArrowRight size={14}/></Link></div>
               </article>
@@ -131,6 +132,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section deals" id="guides">
+        <div className="container">
+          <div className="section-head"><div><p className="eyebrow">Travel guides</p><h2>Plan with fewer surprises.</h2></div><p>Short, practical advice on prices, connections, cancellations and bags.</p></div>
+          <GuideCards />
+        </div>
+      </section>
+
       <section className="club section">
         <div className="container"><div className="club-card">
           <div><p className="eyebrow">Why Flystead?</p><h2>New, independent and upfront.</h2></div>
@@ -140,7 +148,7 @@ export default function Home() {
 
       <SiteFooter />
 
-      <div className="mobile-bar"><Link href="/hotels"><MapPin size={17}/>Where to stay</Link><Link href="/#top"><Search size={17}/>Search flights</Link></div>
+      <div className="mobile-bar"><Link href="/guides"><BookOpen size={17}/>Travel guides</Link><Link href="/#top"><Search size={17}/>Search flights</Link></div>
     </main>
   );
 }

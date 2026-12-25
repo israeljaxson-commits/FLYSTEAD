@@ -4,6 +4,7 @@ import SiteHeader from "@/components/site-header";
 
 export const metadata: Metadata = {
   title: "Where to Stay: City and Neighborhood Guides | Flystead Travel",
+  alternates: { canonical: "/hotels" },
   description: "Choose the right neighborhood in Tokyo, London, Paris and Dubai, and learn how to avoid hidden hotel fees.",
 };
 
@@ -13,7 +14,7 @@ const hotelGuides = [
     first: "Shinjuku or Shibuya",
     business: "Marunouchi or Shinagawa",
     value: "Asakusa or Ueno",
-    notes: "Typical nightly rates vary sharply by train station and season. Allow 60–90 minutes from Haneda or Narita depending on rail connection.",
+    notes: "Nightly rates vary by station and season. Haneda Airport is much closer to central Tokyo than Narita, so check which one your flight uses.",
   },
   {
     city: "London",
@@ -80,7 +81,7 @@ export default function HotelsPage() {
           <div><p className="eyebrow">Before you book</p><h2>How to avoid hidden hotel fees</h2></div>
           <div className="fees-grid">
             <article><span>01</span><h3>Check mandatory extras</h3><p>Review resort, destination, facility, and housekeeping fees before comparing a nightly headline rate.</p></article>
-            <article><span>02</span><h3>Clarify breakfast</h3><p>Confirm whether breakfast is included for every guest or only by a restricted check-in package.</p></article>
+            <article><span>02</span><h3>Clarify breakfast</h3><p>Confirm whether breakfast is included for every guest or only with certain room rates.</p></article>
             <article><span>03</span><h3>Compare cancellation rules</h3><p>Flexible cancellation is usually clearer for changing plans; prepaid rates can be cheaper but less forgiving.</p></article>
             <article><span>04</span><h3>Plan after red-eyes</h3><p>If arriving early, request luggage storage or a confirmed early check-in instead of assuming a room is immediately available.</p></article>
           </div>

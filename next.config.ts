@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
       { source: "/concierge", destination: "/", permanent: false },
       { source: "/club", destination: "/", permanent: false },
       { source: "/support/flight-search", destination: "/", permanent: false },
+      { source: "/support/baggage", destination: "/guides/baggage", permanent: false },
       { source: "/destinations/:path*", destination: "/hotels", permanent: false },
       { source: "/airlines/:path*", destination: "/", permanent: false },
       { source: "/deals/:path*", destination: "/", permanent: false },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,15 +15,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Flystead Travel | Flight Search and Simple Travel Guides",
   description: "Search fares from our travel partners and use simple guides to plan the rest of your trip.",
   openGraph: {
     title: "Flystead Travel | Flight Search and Simple Travel Guides",
     description: "Search fares from our travel partners and use simple guides to plan the rest of your trip.",
-    url: "https://flystead.vercel.app",
     siteName: "Flystead Travel",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -7,7 +7,7 @@ import { Menu, Plane } from "lucide-react";
 const links = [
   { href: "/#top", label: "Flights", key: "flights" },
   { href: "/hotels", label: "Where to stay", key: "hotels" },
-  { href: "/support/baggage", label: "Baggage tips", key: "baggage" },
+  { href: "/guides", label: "Guides", key: "guides" },
   { href: "/about", label: "About", key: "about" },
 ];
 
