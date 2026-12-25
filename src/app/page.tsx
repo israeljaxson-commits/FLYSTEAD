@@ -20,8 +20,8 @@ const regions = {
   ],
   Africa: [
     ["Cape Town","https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=82"],
-    ["Marrakech","https://images.unsplash.com/photo-1539020140936-7a2c28e7d0a3?auto=format&fit=crop&w=900&q=82"],
-    ["Cairo","https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=82"],
+    ["Marrakech",""],
+    ["Cairo",""],
   ],
   "Latin America": [
     ["Buenos Aires","https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=82"],
@@ -30,23 +30,23 @@ const regions = {
   ],
   "Middle East": [
     ["Dubai","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
-    ["Doha","https://images.unsplash.com/photo-1548018560-c7196548e84d?auto=format&fit=crop&w=900&q=82"],
+    ["Doha",""],
     ["Tel Aviv","https://images.unsplash.com/photo-1533676802871-eca1ae998cd5?auto=format&fit=crop&w=900&q=82"],
   ],
   "India & ISC": [
     ["New Delhi","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=82"],
     ["Mumbai","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=82"],
-    ["Colombo","https://images.unsplash.com/photo-1586861258588-8c6d3c1dc3b4?auto=format&fit=crop&w=900&q=82"],
+    ["Colombo",""],
   ],
   Oceania: [
     ["Sydney","https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=82"],
     ["Melbourne","https://images.unsplash.com/photo-1545044846-351ba102b6d5?auto=format&fit=crop&w=900&q=82"],
-    ["Auckland","https://images.unsplash.com/photo-1507699622108-4be3abd6959a?auto=format&fit=crop&w=900&q=82"],
+    ["Auckland",""],
   ],
   "North America": [
     ["Miami","https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=82"],
     ["Vancouver","https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=900&q=82"],
-    ["Honolulu","https://images.unsplash.com/photo-1507876466758-bc0fbb7e7ae5?auto=format&fit=crop&w=900&q=82"],
+    ["Honolulu",""],
   ],
 } as const;
 
@@ -113,7 +113,7 @@ export default function Home() {
           <div className="deal-grid">
             {regions[region].map(([city, image]) => (
               <article className="deal-card" key={city}>
-                <img src={image} alt="" />
+                {image && <img src={image} alt="" />}
                 <div className="deal-shade"/>
                 <div className="deal-content deal-content-row"><h3>{city}</h3><Link href="/#top" aria-label={`Search flights to ${city}`}>Search flights <ArrowRight size={14}/></Link></div>
               </article>
