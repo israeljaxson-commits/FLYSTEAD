@@ -14,12 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Flystead Travel | International Flights and Human Support",
-  description: "Flystead Travel helps travelers search transparent international fares with 24/7 live specialist support.",
+  title: "Flystead Travel | Flight Search and Simple Travel Guides",
+  description: "Search fares from our travel partners and use simple guides to plan the rest of your trip.",
   openGraph: {
-    title: "Flystead Travel | International Flights and Human Support",
-    description: "Flystead Travel helps travelers search transparent international fares with 24/7 live specialist support.",
-    url: "https://flysteadtravel.com",
+    title: "Flystead Travel | Flight Search and Simple Travel Guides",
+    description: "Search fares from our travel partners and use simple guides to plan the rest of your trip.",
+    url: "https://flystead.vercel.app",
     siteName: "Flystead Travel",
     type: "website",
   },
