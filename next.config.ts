@@ -4,9 +4,16 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Pages removed or merged. Temporary, so they can come back later.
   redirects() {
     return [
+      // The old address. Google's verification file must keep opening there.
+      {
+        source: "/:path((?!googlee6a807ed78b6f5d2\\.html|_vercel|_next).*)",
+        has: [{ type: "host", value: "flystead.vercel.app" }],
+        destination: "https://www.flysteadtravel.com/:path",
+        permanent: true,
+      },
+      // Pages removed or merged. Temporary, so they can come back later.
       { source: "/concierge", destination: "/", permanent: false },
       { source: "/club", destination: "/", permanent: false },
       { source: "/support/flight-search", destination: "/", permanent: false },
