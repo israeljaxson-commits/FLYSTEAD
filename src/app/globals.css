@@ -64,3 +64,4 @@
 @media(max-width:700px){.stay-grid{display:flex;gap:12px;margin-inline:-16px;padding:0 16px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;scrollbar-width:none}.stay-card{flex:0 0 min(80vw,320px);scroll-snap-align:start}}
 @media(prefers-reduced-motion:no-preference){.stay-card>img{transition:transform .7s cubic-bezier(.22,1,.36,1)}.stay-card:hover>img{transform:scale(1.05)}@supports(animation-timeline:view()){@media(min-width:701px){.stay-card{animation:stay-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}}
 @keyframes stay-in{from{opacity:.2;transform:translateY(32px)}to{opacity:1;transform:none}}
+.stay-card:has(details[open])::after{background:linear-gradient(180deg,rgba(10,16,32,.3),rgba(10,16,32,.82) 28%,rgba(10,16,32,.96) 62%)}
