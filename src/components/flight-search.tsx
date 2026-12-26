@@ -76,24 +76,48 @@ export function FlightResults() {
   return <div ref={ref} id="tpwl-tickets" className="tpwl-tickets" aria-label="Flight results" />;
 }
 
-/** Opens results for a one-week trip that starts 30 days from now, from the city already in the search box. */
-export function searchCity(destination: string) {
-  const box = document.getElementById("tpwl-search");
-  const origin = box?.shadowRoot
-    ?.querySelector('input[name="origin"]')
-    ?.parentElement?.textContent?.match(/\b[A-Z]{3}\b/)?.[0];
+type Trip = { originName: string; originCode: string; depart: Date; back: Date };
 
-  if (!origin || origin === destination) {
-    // We don't know where the visitor is leaving from, so ask them in the search box.
-    document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
-    box?.shadowRoot?.querySelector<HTMLInputElement>('input[name="origin"]')?.focus({ preventScroll: true });
-    return;
-  }
+/** The search box starts from New York (set in Travelpayouts), so cards use it until the visitor changes it. */
+const DEFAULT_ORIGIN = { originName: "New York", originCode: "NYC" };
 
-  const day = (offset: number) => {
-    const date = new Date();
-    date.setDate(date.getDate() + offset);
-    return `${String(date.getDate()).padStart(2, "0")}${String(date.getMonth() + 1).padStart(2, "0")}`;
-  };
-  window.location.assign(`/?flightSearch=${origin}${day(30)}${destination}${day(37)}1`);
+function readOrigin() {
+  const input = document.getElementById("tpwl-search")?.shadowRoot?.querySelector<HTMLInputElement>('input[name="origin"]');
+  const originCode = input?.parentElement?.textContent?.match(/\b[A-Z]{3}\b/)?.[0];
+  const originName = input?.value.split(",")[0].trim();
+  return originCode && originName ? { originName, originCode } : DEFAULT_ORIGIN;
+}
+
+/** A one-week trip that starts 30 days from today, from the city in the search box. */
+export function useSuggestedTrip() {
+  const [trip, setTrip] = useState<Trip | null>(null);
+
+  useEffect(() => {
+    const update = () => {
+      const origin = readOrigin();
+      setTrip((current) => {
+        if (current?.originCode === origin.originCode && current.originName === origin.originName) return current;
+        const depart = new Date();
+        depart.setDate(depart.getDate() + 30);
+        const back = new Date(depart);
+        back.setDate(back.getDate() + 7);
+        return { ...origin, depart, back };
+      });
+    };
+    const first = window.setTimeout(update, 0);
+    const timer = window.setInterval(update, 1000);
+    return () => { window.clearTimeout(first); window.clearInterval(timer); };
+  }, []);
+
+  return trip;
+}
+
+export function tripDates({ depart, back }: Trip) {
+  const format = (date: Date) => date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  return `${format(depart)} – ${format(back)}`;
+}
+
+export function openTrip({ originCode, depart, back }: Trip, destination: string) {
+  const code = (date: Date) => `${String(date.getDate()).padStart(2, "0")}${String(date.getMonth() + 1).padStart(2, "0")}`;
+  window.location.assign(`${window.location.origin}/?flightSearch=${originCode}${code(depart)}${destination}${code(back)}1`);
 }

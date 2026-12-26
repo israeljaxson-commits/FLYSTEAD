@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks, Search } from "lucide-react";
-import { FlightResults, FlightSearch, searchCity } from "@/components/flight-search";
+import { FlightResults, FlightSearch, openTrip, tripDates, useSuggestedTrip } from "@/components/flight-search";
 import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -69,6 +69,7 @@ const checks = [
 
 export default function Home() {
   const [region, setRegion] = useState<Region>("Asia");
+  const trip = useSuggestedTrip();
 
   return (
     <main>
@@ -108,7 +109,7 @@ export default function Home() {
 
       <section className="section deals" id="destinations">
         <div className="container">
-          <div className="section-head"><div><p className="eyebrow">Trip ideas</p><h2>Explore by region.</h2></div><p>Pick a place to see fares from your city for a one-week trip about a month from now. You can change the city and dates after.</p></div>
+          <div className="section-head"><div><p className="eyebrow">Trip ideas</p><h2>Explore by region.</h2></div><p>Pick a place to see fares for the route and dates shown. You can change your departure city in the search box above.</p></div>
           <div className="region-tabs" role="group" aria-label="Destination region">
             {(Object.keys(regions) as Region[]).map((name) => <button key={name} type="button" aria-pressed={region === name} className={region === name ? "active" : ""} onClick={() => setRegion(name)}>{name}</button>)}
           </div>
@@ -117,7 +118,15 @@ export default function Home() {
               <article className="deal-card" key={city}>
                 <img src={image} alt="" loading="lazy" />
                 <div className="deal-shade"/>
-                <div className="deal-content deal-content-row"><h3>{city}</h3><button type="button" onClick={() => searchCity(code)} aria-label={`See fares to ${city}`}>See fares <ArrowRight size={14}/></button></div>
+                <div className="deal-content deal-content-row">
+                  <div>
+                    <h3>{city}</h3>
+                    {trip && (trip.originCode === code
+                      ? <p className="deal-trip"><span>This is your departure city</span><span>Change it in the search box</span></p>
+                      : <p className="deal-trip"><span>From {trip.originName}</span><span>{tripDates(trip)}</span></p>)}
+                  </div>
+                  <button type="button" disabled={!trip || trip.originCode === code} onClick={() => trip && openTrip(trip, code)} aria-label={trip ? `See fares from ${trip.originName} to ${city}, ${tripDates(trip)}` : `See fares to ${city}`}>See fares <ArrowRight size={14}/></button>
+                </div>
               </article>
             ))}
           </div>
