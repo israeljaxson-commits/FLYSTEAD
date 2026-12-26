@@ -8,6 +8,7 @@ import DealSignup from "@/components/deal-signup";
 import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import SiteIdentity from "@/components/site-identity";
 import { AFFILIATE_DISCLOSURE, KIT_FORM_ID } from "@/lib/site";
 
 const regions = {
@@ -74,6 +75,7 @@ export default function Home() {
 
   return (
     <main>
+      <SiteIdentity />
       <SiteHeader active="flights" />
 
       <section className="hero" id="top">
