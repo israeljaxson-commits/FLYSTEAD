@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BedDouble, Car, Smartphone } from "lucide-react";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { partnerLink } from "@/lib/partner-links";
@@ -7,12 +8,13 @@ import { AFFILIATE_DISCLOSURE } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Where to Stay: City and Neighborhood Guides | Flystead Travel",
   alternates: { canonical: "/hotels" },
-  description: "Choose the right neighborhood in Tokyo, London, Paris and Dubai, and learn how to avoid hidden hotel fees.",
+  description: "Choose the right neighborhood in Tokyo, London, Paris and Madrid, and learn how to avoid hidden hotel fees.",
 };
 
 const hotelGuides = [
   {
     city: "Tokyo",
+    photo: "photo-1540959733332-eab4deabeeaf",
     links: { hotels: "https://www.klook.com/en-US/destination/c28-tokyo/3-hotel/", country: "Japan", esim: "https://saily.com/esim-japan/", pickup: "https://www.welcomepickups.com/tokyo/" },
     first: "Shinjuku or Shibuya",
     business: "Marunouchi or Shinagawa",
@@ -21,6 +23,7 @@ const hotelGuides = [
   },
   {
     city: "London",
+    photo: "photo-1486299267070-83823f5448dd",
     links: { hotels: "https://www.klook.com/en-US/destination/c106-london/3-hotel/", country: "the UK", esim: "https://saily.com/esim-united-kingdom/", pickup: "https://www.welcomepickups.com/london/" },
     first: "South Bank or Covent Garden",
     business: "The City or Canary Wharf",
@@ -29,6 +32,7 @@ const hotelGuides = [
   },
   {
     city: "Paris",
+    photo: "photo-1502602898657-3e91760cbb34",
     links: { hotels: "https://www.klook.com/en-US/destination/c107-paris/3-hotel/", country: "France", esim: "https://saily.com/esim-france/", pickup: "https://www.welcomepickups.com/paris/" },
     first: "Saint-Germain or the 7th",
     business: "La Défense or Opera",
@@ -36,12 +40,13 @@ const hotelGuides = [
     notes: "Confirm room size and lift access; older boutique properties may be compact. Transit from CDG or Orly varies substantially by train arrival time.",
   },
   {
-    city: "Dubai",
-    links: { hotels: "https://www.klook.com/en-US/destination/c78-dubai/3-hotel/", country: "the UAE", esim: "https://saily.com/esim-united-arab-emirates/", pickup: "https://www.welcomepickups.com/dubai/" },
-    first: "Downtown or Dubai Mall",
-    business: "DIFC or Dubai Marina",
-    value: "Al Barsha or Deira",
-    notes: "Tourism fees and resort-style amenities can materially change the total. Metro access may reduce transfer costs, while resort beach areas usually need a taxi.",
+    city: "Madrid",
+    photo: "photo-1725112675082-5fc786ea4269",
+    links: { hotels: "https://www.klook.com/en-US/destination/c109-madrid/3-hotel/", country: "Spain", esim: "https://saily.com/esim-spain/", pickup: "https://www.welcomepickups.com/madrid/" },
+    first: "Sol or Barrio de las Letras",
+    business: "Salamanca or Chamartín",
+    value: "Lavapiés or La Latina",
+    notes: "The airport metro line stops at Nuevos Ministerios, so most central areas need one change. Streets around Sol can be noisy at night, so ask for a quiet room.",
   },
 ];
 
@@ -71,16 +76,18 @@ export default function HotelsPage() {
           <div className="hotel-guide-grid">
             {hotelGuides.map((guide) => (
               <article className="hotel-guide-card" key={guide.city}>
-                <div className="hotel-guide-top"><p className="eyebrow">{guide.city}</p></div>
+                <div className="stay-photo">
+                  <img src={`https://images.unsplash.com/${guide.photo}?auto=format&fit=crop&w=1100&h=560&q=80`} alt="" width={1100} height={560} loading="lazy" />
+                  <h3>{guide.city}</h3>
+                </div>
                 <div className="guide-row"><span>First-time visitor</span><strong>{guide.first}</strong></div>
                 <div className="guide-row"><span>Business trip</span><strong>{guide.business}</strong></div>
                 <div className="guide-row"><span>Value option</span><strong>{guide.value}</strong></div>
                 <p>{guide.notes}</p>
                 <div className="partner-links">
-                  <a className="partner-main" href={partnerLink("klook", guide.links.hotels, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">See {guide.city} hotels on Klook</a>
-                  <a href={partnerLink("welcome", guide.links.pickup, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">Airport pickup with Welcome Pickups</a>
-                  <a href={partnerLink("saily", guide.links.esim, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">Phone data for {guide.links.country} with Saily</a>
-                  {guide.city === "Dubai" && <small>Buy the Saily plan before you land. It can&apos;t be bought inside the UAE.</small>}
+                  <a className="partner-main" href={partnerLink("klook", guide.links.hotels, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><BedDouble size={19} aria-hidden="true" />See {guide.city} hotels on Klook</a>
+                  <a href={partnerLink("welcome", guide.links.pickup, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><Car size={19} aria-hidden="true" />Airport pickup with Welcome Pickups</a>
+                  <a href={partnerLink("saily", guide.links.esim, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><Smartphone size={19} aria-hidden="true" />Phone data for {guide.links.country} with Saily</a>
                 </div>
               </article>
             ))}

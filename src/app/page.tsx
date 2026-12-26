@@ -20,6 +20,7 @@ const regions = {
   Europe: [
     ["London","LON","https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=82"],
     ["Paris","PAR","https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=82"],
+    ["Madrid","MAD","https://images.unsplash.com/photo-1725112675082-5fc786ea4269?auto=format&fit=crop&w=900&q=82"],
     ["Rome","ROM","https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=82"],
   ],
   Africa: [
@@ -33,7 +34,6 @@ const regions = {
     ["Cancún","CUN","https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=900&q=82"],
   ],
   "Middle East": [
-    ["Dubai","DXB","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
     ["Doha","DOH","https://images.unsplash.com/photo-1734764817310-b2d511c9d4ac?auto=format&fit=crop&w=900&q=82"],
     ["Tel Aviv","TLV","https://images.unsplash.com/photo-1500990702037-7620ccb6a60a?auto=format&fit=crop&w=900&q=82"],
   ],
@@ -118,7 +118,7 @@ export default function Home() {
           <div className="region-tabs" role="group" aria-label="Destination region">
             {(Object.keys(regions) as Region[]).map((name) => <button key={name} type="button" aria-pressed={region === name} className={region === name ? "active" : ""} onClick={() => setRegion(name)}>{name}</button>)}
           </div>
-          <div className="deal-grid">
+          <div className={regions[region].length % 2 ? "deal-grid" : "deal-grid deal-grid-pairs"}>
             {regions[region].map(([city, code, image]) => (
               <article className="deal-card" key={city}>
                 <img src={image} alt="" loading="lazy" />
