@@ -14,4 +14,4 @@ export const AFFILIATE_DISCLOSURE =
  * The number of your Kit form (app.kit.com/forms/designers/NUMBER/edit).
  * The deal alerts sign-up stays hidden while this is blank, so no address is ever lost.
  */
-export const KIT_FORM_ID: string = "";
+export const KIT_FORM_ID: string = "10384851";
