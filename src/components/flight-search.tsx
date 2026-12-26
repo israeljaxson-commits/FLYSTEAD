@@ -75,3 +75,25 @@ export function FlightResults() {
 
   return <div ref={ref} id="tpwl-tickets" className="tpwl-tickets" aria-label="Flight results" />;
 }
+
+/** Opens results for a one-week trip that starts 30 days from now, from the city already in the search box. */
+export function searchCity(destination: string) {
+  const box = document.getElementById("tpwl-search");
+  const origin = box?.shadowRoot
+    ?.querySelector('input[name="origin"]')
+    ?.parentElement?.textContent?.match(/\b[A-Z]{3}\b/)?.[0];
+
+  if (!origin || origin === destination) {
+    // We don't know where the visitor is leaving from, so ask them in the search box.
+    document.getElementById("top")?.scrollIntoView({ behavior: "smooth" });
+    box?.shadowRoot?.querySelector<HTMLInputElement>('input[name="origin"]')?.focus({ preventScroll: true });
+    return;
+  }
+
+  const day = (offset: number) => {
+    const date = new Date();
+    date.setDate(date.getDate() + offset);
+    return `${String(date.getDate()).padStart(2, "0")}${String(date.getMonth() + 1).padStart(2, "0")}`;
+  };
+  window.location.assign(`/?flightSearch=${origin}${day(30)}${destination}${day(37)}1`);
+}

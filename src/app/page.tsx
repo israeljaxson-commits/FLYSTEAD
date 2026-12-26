@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks, Search } from "lucide-react";
-import { FlightResults, FlightSearch } from "@/components/flight-search";
+import { FlightResults, FlightSearch, searchCity } from "@/components/flight-search";
 import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -11,44 +11,44 @@ import { AFFILIATE_DISCLOSURE } from "@/lib/site";
 
 const regions = {
   Asia: [
-    ["Tokyo","https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=82"],
-    ["Singapore","https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=82"],
-    ["Bangkok","https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=82"],
+    ["Tokyo","TYO","https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=82"],
+    ["Singapore","SIN","https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=900&q=82"],
+    ["Bangkok","BKK","https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=900&q=82"],
   ],
   Europe: [
-    ["London","https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=82"],
-    ["Paris","https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=82"],
-    ["Rome","https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=82"],
+    ["London","LON","https://images.unsplash.com/photo-1486299267070-83823f5448dd?auto=format&fit=crop&w=900&q=82"],
+    ["Paris","PAR","https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=82"],
+    ["Rome","ROM","https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=900&q=82"],
   ],
   Africa: [
-    ["Cape Town","https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=82"],
-    ["Marrakech","https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=82"],
-    ["Cairo","https://images.unsplash.com/photo-1541769740-098e80269166?auto=format&fit=crop&w=900&q=82"],
+    ["Cape Town","CPT","https://images.unsplash.com/photo-1580060839134-75a5edca2e99?auto=format&fit=crop&w=900&q=82"],
+    ["Marrakech","RAK","https://images.unsplash.com/photo-1597212618440-806262de4f6b?auto=format&fit=crop&w=900&q=82"],
+    ["Cairo","CAI","https://images.unsplash.com/photo-1541769740-098e80269166?auto=format&fit=crop&w=900&q=82"],
   ],
   "Latin America": [
-    ["Buenos Aires","https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=82"],
-    ["Lima","https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=900&q=82"],
-    ["Cancún","https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=900&q=82"],
+    ["Buenos Aires","BUE","https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=900&q=82"],
+    ["Lima","LIM","https://images.unsplash.com/photo-1531968455001-5c5272a41129?auto=format&fit=crop&w=900&q=82"],
+    ["Cancún","CUN","https://images.unsplash.com/photo-1630252421399-ddde79af47b3?auto=format&fit=crop&w=900&q=82"],
   ],
   "Middle East": [
-    ["Dubai","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
-    ["Doha","https://images.unsplash.com/photo-1734764817310-b2d511c9d4ac?auto=format&fit=crop&w=900&q=82"],
-    ["Tel Aviv","https://images.unsplash.com/photo-1500990702037-7620ccb6a60a?auto=format&fit=crop&w=900&q=82"],
+    ["Dubai","DXB","https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=82"],
+    ["Doha","DOH","https://images.unsplash.com/photo-1734764817310-b2d511c9d4ac?auto=format&fit=crop&w=900&q=82"],
+    ["Tel Aviv","TLV","https://images.unsplash.com/photo-1500990702037-7620ccb6a60a?auto=format&fit=crop&w=900&q=82"],
   ],
   "India & ISC": [
-    ["New Delhi","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=82"],
-    ["Mumbai","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=82"],
-    ["Colombo","https://images.unsplash.com/photo-1561212661-fc75694d58f9?auto=format&fit=crop&w=900&q=82"],
+    ["New Delhi","DEL","https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=900&q=82"],
+    ["Mumbai","BOM","https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=82"],
+    ["Colombo","CMB","https://images.unsplash.com/photo-1561212661-fc75694d58f9?auto=format&fit=crop&w=900&q=82"],
   ],
   Oceania: [
-    ["Sydney","https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=82"],
-    ["Melbourne","https://images.unsplash.com/photo-1545044846-351ba102b6d5?auto=format&fit=crop&w=900&q=82"],
-    ["Auckland","https://images.unsplash.com/photo-1595125990323-885cec5217ff?auto=format&fit=crop&w=900&q=82"],
+    ["Sydney","SYD","https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=900&q=82"],
+    ["Melbourne","MEL","https://images.unsplash.com/photo-1545044846-351ba102b6d5?auto=format&fit=crop&w=900&q=82"],
+    ["Auckland","AKL","https://images.unsplash.com/photo-1595125990323-885cec5217ff?auto=format&fit=crop&w=900&q=82"],
   ],
   "North America": [
-    ["Miami","https://images.unsplash.com/photo-1774238357104-dbe2b5ad0209?auto=format&fit=crop&w=900&q=82"],
-    ["Vancouver","https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=900&q=82"],
-    ["Honolulu","https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=900&q=82"],
+    ["Miami","MIA","https://images.unsplash.com/photo-1774238357104-dbe2b5ad0209?auto=format&fit=crop&w=900&q=82"],
+    ["Vancouver","YVR","https://images.unsplash.com/photo-1559511260-66a654ae982a?auto=format&fit=crop&w=900&q=82"],
+    ["Honolulu","HNL","https://images.unsplash.com/photo-1507876466758-bc54f384809c?auto=format&fit=crop&w=900&q=82"],
   ],
 } as const;
 
@@ -108,16 +108,16 @@ export default function Home() {
 
       <section className="section deals" id="destinations">
         <div className="container">
-          <div className="section-head"><div><p className="eyebrow">Trip ideas</p><h2>Explore by region.</h2></div><p>Not sure where to go? Pick a place, then search your dates to see current fares.</p></div>
+          <div className="section-head"><div><p className="eyebrow">Trip ideas</p><h2>Explore by region.</h2></div><p>Pick a place to see fares from your city for a one-week trip about a month from now. You can change the city and dates after.</p></div>
           <div className="region-tabs" role="group" aria-label="Destination region">
             {(Object.keys(regions) as Region[]).map((name) => <button key={name} type="button" aria-pressed={region === name} className={region === name ? "active" : ""} onClick={() => setRegion(name)}>{name}</button>)}
           </div>
           <div className="deal-grid">
-            {regions[region].map(([city, image]) => (
+            {regions[region].map(([city, code, image]) => (
               <article className="deal-card" key={city}>
                 <img src={image} alt="" loading="lazy" />
                 <div className="deal-shade"/>
-                <div className="deal-content deal-content-row"><h3>{city}</h3><Link href="/#top" aria-label={`Search flights to ${city}`}>Search flights <ArrowRight size={14}/></Link></div>
+                <div className="deal-content deal-content-row"><h3>{city}</h3><button type="button" onClick={() => searchCity(code)} aria-label={`See fares to ${city}`}>See fares <ArrowRight size={14}/></button></div>
               </article>
             ))}
           </div>
