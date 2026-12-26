@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plane } from "lucide-react";
-import { AFFILIATE_DISCLOSURE, CONTACT_EMAIL, KIT_FORM_ID } from "@/lib/site";
+import { CONTACT_EMAIL, KIT_FORM_ID } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -16,7 +16,6 @@ export default function SiteFooter() {
       </div>
       <div className="container footer-bottom">
         <span>© 2026 Flystead Travel. All rights reserved.</span>
-        <span className="footer-disclosure">{AFFILIATE_DISCLOSURE}</span>
       </div>
     </footer>
   );

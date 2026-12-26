@@ -17,7 +17,7 @@ export default function DealSignup({ heading = "h2" }: { heading?: "h1" | "h2" }
           <input id="deal-email" name="email_address" type="email" autoComplete="email" required placeholder="you@example.com" />
           <button type="submit">Get free alerts</button>
         </div>
-        <p className="signup-note">By signing up, you agree to receive flight deals and travel tips from Flystead. Emails may include links that earn us a commission. Unsubscribe anytime. <Link href="/privacy">Privacy</Link></p>
+        <p className="signup-note">By signing up, you agree to receive flight deals and travel tips from Flystead. Unsubscribe anytime. <Link href="/privacy">Privacy</Link></p>
       </form>
     </div>
   );

@@ -7,8 +7,8 @@ export const SITE_URL = "https://www.flysteadtravel.com";
  */
 export const CONTACT_EMAIL: string = "hello@flysteadtravel.com";
 
-export const AFFILIATE_DISCLOSURE =
-  "We may earn a commission when you book through our links. Prices can change, and the final price is shown on the partner's website.";
+/** Shown once, right beside links that pay us. US rules expect it there, so don't remove it. */
+export const AFFILIATE_DISCLOSURE = "We earn a commission if you book.";
 
 /**
  * The number of your Kit form (app.kit.com/forms/designers/NUMBER/edit).

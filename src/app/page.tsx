@@ -96,7 +96,7 @@ export default function Home() {
         <div className="container">
           <div className="flight-tickets-card">
             <FlightResults />
-            <p className="flight-search-note">You book on the partner&apos;s website, not with Flystead. {AFFILIATE_DISCLOSURE}</p>
+            <p className="flight-search-note">You book on the partner&apos;s website, where you&apos;ll see the final price. {AFFILIATE_DISCLOSURE}</p>
           </div>
         </div>
       </section>

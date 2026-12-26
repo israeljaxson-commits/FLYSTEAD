@@ -67,7 +67,7 @@ export default function HotelsPage() {
             <div><p className="eyebrow">Neighborhood guidance</p><h2>Where to stay:<br/>City & neighborhood guides</h2></div>
             <p>Choose an area based on first-visit priorities, work needs, airport access, and how much you want to spend.</p>
           </div>
-          <p className="partner-note"><strong>Partner links:</strong> {AFFILIATE_DISCLOSURE} Each link opens in a new tab.</p>
+          <p className="partner-note">Paid partner links. {AFFILIATE_DISCLOSURE}</p>
           <div className="hotel-guide-grid">
             {hotelGuides.map((guide) => (
               <article className="hotel-guide-card" key={guide.city}>
