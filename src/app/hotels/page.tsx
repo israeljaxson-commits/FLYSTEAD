@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
+import { partnerLink } from "@/lib/partner-links";
+import { AFFILIATE_DISCLOSURE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Where to Stay: City and Neighborhood Guides | Flystead Travel",
@@ -11,6 +13,7 @@ export const metadata: Metadata = {
 const hotelGuides = [
   {
     city: "Tokyo",
+    links: { hotels: "https://www.klook.com/en-US/destination/c28-tokyo/3-hotel/", country: "Japan", esim: "https://saily.com/esim-japan/", pickup: "https://www.welcomepickups.com/tokyo/" },
     first: "Shinjuku or Shibuya",
     business: "Marunouchi or Shinagawa",
     value: "Asakusa or Ueno",
@@ -18,6 +21,7 @@ const hotelGuides = [
   },
   {
     city: "London",
+    links: { hotels: "https://www.klook.com/en-US/destination/c106-london/3-hotel/", country: "the UK", esim: "https://saily.com/esim-united-kingdom/", pickup: "https://www.welcomepickups.com/london/" },
     first: "South Bank or Covent Garden",
     business: "The City or Canary Wharf",
     value: "Bloomsbury or King's Cross",
@@ -25,6 +29,7 @@ const hotelGuides = [
   },
   {
     city: "Paris",
+    links: { hotels: "https://www.klook.com/en-US/destination/c107-paris/3-hotel/", country: "France", esim: "https://saily.com/esim-france/", pickup: "https://www.welcomepickups.com/paris/" },
     first: "Saint-Germain or the 7th",
     business: "La Défense or Opera",
     value: "Montmartre or the 11th",
@@ -32,6 +37,7 @@ const hotelGuides = [
   },
   {
     city: "Dubai",
+    links: { hotels: "https://www.klook.com/en-US/destination/c78-dubai/3-hotel/", country: "the UAE", esim: "https://saily.com/esim-united-arab-emirates/", pickup: "https://www.welcomepickups.com/dubai/" },
     first: "Downtown or Dubai Mall",
     business: "DIFC or Dubai Marina",
     value: "Al Barsha or Deira",
@@ -52,7 +58,6 @@ export default function HotelsPage() {
             <h1>Pick the right area.<br/><span>Then pick the hotel.</span></h1>
             <p>Short neighborhood guides, plus the fees and rules to check before you book.</p>
           </div>
-          {/* SWAP IN TRAVELPAYOUTS HOTEL WIDGET HERE ONCE BOOKING.COM / TRIP.COM UNLOCKS */}
         </div>
       </section>
 
@@ -62,6 +67,7 @@ export default function HotelsPage() {
             <div><p className="eyebrow">Neighborhood guidance</p><h2>Where to stay:<br/>City & neighborhood guides</h2></div>
             <p>Choose an area based on first-visit priorities, work needs, airport access, and how much you want to spend.</p>
           </div>
+          <p className="partner-note"><strong>Partner links:</strong> {AFFILIATE_DISCLOSURE} Each link opens in a new tab.</p>
           <div className="hotel-guide-grid">
             {hotelGuides.map((guide) => (
               <article className="hotel-guide-card" key={guide.city}>
@@ -70,6 +76,12 @@ export default function HotelsPage() {
                 <div className="guide-row"><span>Business trip</span><strong>{guide.business}</strong></div>
                 <div className="guide-row"><span>Value option</span><strong>{guide.value}</strong></div>
                 <p>{guide.notes}</p>
+                <div className="partner-links">
+                  <a className="partner-main" href={partnerLink("klook", guide.links.hotels, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">See {guide.city} hotels on Klook</a>
+                  <a href={partnerLink("welcome", guide.links.pickup, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">Airport pickup with Welcome Pickups</a>
+                  <a href={partnerLink("saily", guide.links.esim, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener">Phone data for {guide.links.country} with Saily</a>
+                  {guide.city === "Dubai" && <small>Buy the Saily plan before you land. It can&apos;t be bought inside the UAE.</small>}
+                </div>
               </article>
             ))}
           </div>
