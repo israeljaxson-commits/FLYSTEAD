@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks, Search } from "lucide-react";
 import { FlightResults, FlightSearch, openTrip, tripDates, useSuggestedTrip } from "@/components/flight-search";
+import DealSignup from "@/components/deal-signup";
 import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
-import { AFFILIATE_DISCLOSURE } from "@/lib/site";
+import { AFFILIATE_DISCLOSURE, KIT_FORM_ID } from "@/lib/site";
 
 const regions = {
   Asia: [
@@ -97,6 +98,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {KIT_FORM_ID && <section className="signup-section" id="alerts"><div className="container"><DealSignup /></div></section>}
 
       <section className="section how" id="how">
         <div className="container">
