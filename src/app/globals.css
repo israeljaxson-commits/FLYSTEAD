@@ -60,3 +60,4 @@
 @media(min-width:701px){.deal-grid-pairs{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){.stay-photo img{transition:transform .7s cubic-bezier(.22,1,.36,1)}.hotel-guide-card:hover .stay-photo img{transform:scale(1.05)}@supports(animation-timeline:view()){.hotel-guide-card{animation:stay-in linear both;animation-timeline:view();animation-range:entry 0% entry 35%}}}
 @keyframes stay-in{from{opacity:.2;transform:translateY(32px)}to{opacity:1;transform:none}}
+.stay-photo+.guide-row{border-top:0}
