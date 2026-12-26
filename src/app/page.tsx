@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ExternalLink, ListChecks, Search } from "lucide-react";
+import { FlightResults, FlightSearch } from "@/components/flight-search";
 import GuideCards from "@/components/guide-cards";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -82,7 +83,7 @@ export default function Home() {
             <p>Search fares from our travel partners and use our simple guides to plan the rest.</p>
           </div>
           <div className="search-card">
-            <div id="tpwl-search" className="tpwl-search" aria-label="Flight search" />
+            <FlightSearch />
           </div>
         </div>
       </section>
@@ -90,7 +91,7 @@ export default function Home() {
       <section className="home-tickets-section">
         <div className="container">
           <div className="flight-tickets-card">
-            <div id="tpwl-tickets" className="tpwl-tickets" aria-label="Flight results" />
+            <FlightResults />
             <p className="flight-search-note">You book on the partner&apos;s website, not with Flystead. {AFFILIATE_DISCLOSURE}</p>
           </div>
         </div>
