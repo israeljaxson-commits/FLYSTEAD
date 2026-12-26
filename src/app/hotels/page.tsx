@@ -15,6 +15,7 @@ const hotelGuides = [
   {
     city: "Tokyo",
     photo: "photo-1540959733332-eab4deabeeaf",
+    focus: ".5",
     links: { hotels: "https://www.klook.com/en-US/destination/c28-tokyo/3-hotel/", country: "Japan", esim: "https://saily.com/esim-japan/", pickup: "https://www.welcomepickups.com/tokyo/" },
     first: "Shinjuku or Shibuya",
     business: "Marunouchi or Shinagawa",
@@ -24,6 +25,7 @@ const hotelGuides = [
   {
     city: "London",
     photo: "photo-1486299267070-83823f5448dd",
+    focus: ".72",
     links: { hotels: "https://www.klook.com/en-US/destination/c106-london/3-hotel/", country: "the UK", esim: "https://saily.com/esim-united-kingdom/", pickup: "https://www.welcomepickups.com/london/" },
     first: "South Bank or Covent Garden",
     business: "The City or Canary Wharf",
@@ -33,6 +35,7 @@ const hotelGuides = [
   {
     city: "Paris",
     photo: "photo-1502602898657-3e91760cbb34",
+    focus: ".62",
     links: { hotels: "https://www.klook.com/en-US/destination/c107-paris/3-hotel/", country: "France", esim: "https://saily.com/esim-france/", pickup: "https://www.welcomepickups.com/paris/" },
     first: "Saint-Germain or the 7th",
     business: "La Défense or Opera",
@@ -42,6 +45,7 @@ const hotelGuides = [
   {
     city: "Madrid",
     photo: "photo-1725112675082-5fc786ea4269",
+    focus: ".36",
     links: { hotels: "https://www.klook.com/en-US/destination/c109-madrid/3-hotel/", country: "Spain", esim: "https://saily.com/esim-spain/", pickup: "https://www.welcomepickups.com/madrid/" },
     first: "Sol or Barrio de las Letras",
     business: "Salamanca or Chamartín",
@@ -73,24 +77,29 @@ export default function HotelsPage() {
             <p>Choose an area based on first-visit priorities, work needs, airport access, and how much you want to spend.</p>
           </div>
           <p className="partner-note">Paid partner links. {AFFILIATE_DISCLOSURE}</p>
-          <div className="hotel-guide-grid">
-            {hotelGuides.map((guide) => (
-              <article className="hotel-guide-card" key={guide.city}>
-                <div className="stay-photo">
-                  <img src={`https://images.unsplash.com/${guide.photo}?auto=format&fit=crop&w=1100&h=560&q=80`} alt="" width={1100} height={560} loading="lazy" />
-                  <h3>{guide.city}</h3>
-                </div>
-                <div className="guide-row"><span>First-time visitor</span><strong>{guide.first}</strong></div>
-                <div className="guide-row"><span>Business trip</span><strong>{guide.business}</strong></div>
-                <div className="guide-row"><span>Value option</span><strong>{guide.value}</strong></div>
-                <p>{guide.notes}</p>
-                <div className="partner-links">
-                  <a className="partner-main" href={partnerLink("klook", guide.links.hotels, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><BedDouble size={19} aria-hidden="true" />See {guide.city} hotels on Klook</a>
-                  <a href={partnerLink("welcome", guide.links.pickup, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><Car size={19} aria-hidden="true" />Airport pickup with Welcome Pickups</a>
-                  <a href={partnerLink("saily", guide.links.esim, `stay_${guide.city.toLowerCase()}`)} target="_blank" rel="sponsored noopener"><Smartphone size={19} aria-hidden="true" />Phone data for {guide.links.country} with Saily</a>
-                </div>
-              </article>
-            ))}
+          <div className="stay-grid">
+            {hotelGuides.map((guide) => {
+              const label = `stay_${guide.city.toLowerCase()}`;
+              return (
+                <article className="stay-card" key={guide.city}>
+                  <img src={`https://images.unsplash.com/${guide.photo}?auto=format&fit=crop&crop=focalpoint&fp-x=${guide.focus}&fp-y=.5&w=720&h=1280&q=80`} alt="" width={720} height={1280} loading="lazy" />
+                  <div className="stay-body">
+                    <h3>{guide.city}</h3>
+                    <dl>
+                      <div><dt>First visit</dt><dd>{guide.first}</dd></div>
+                      <div><dt>Business</dt><dd>{guide.business}</dd></div>
+                      <div><dt>Value</dt><dd>{guide.value}</dd></div>
+                    </dl>
+                    <details><summary>Good to know</summary><p>{guide.notes}</p></details>
+                    <a className="stay-main" href={partnerLink("klook", guide.links.hotels, label)} target="_blank" rel="sponsored noopener"><BedDouble size={18} aria-hidden="true" />See hotels on Klook</a>
+                    <div className="stay-extras">
+                      <a href={partnerLink("welcome", guide.links.pickup, label)} target="_blank" rel="sponsored noopener"><Car size={18} aria-hidden="true" /><strong>Airport ride</strong><span>Welcome Pickups</span></a>
+                      <a href={partnerLink("saily", guide.links.esim, label)} target="_blank" rel="sponsored noopener"><Smartphone size={18} aria-hidden="true" /><strong>Phone data</strong><span>Saily, {guide.links.country}</span></a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
