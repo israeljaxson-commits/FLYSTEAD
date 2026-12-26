@@ -4,6 +4,24 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
+  headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          // No other site may show Flystead inside its own page. Scripts are not restricted
+          // here, because the Travelpayouts search loads from several addresses.
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          // Partners still see which site a visitor came from, which tracking needs.
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), payment=(), usb=()" },
+        ],
+      },
+    ];
+  },
   redirects() {
     return [
       // The old address. Google's verification file must keep opening there.
