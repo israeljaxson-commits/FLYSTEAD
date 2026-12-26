@@ -96,9 +96,10 @@ export function useSuggestedTrip() {
     const update = () => {
       const origin = readOrigin();
       setTrip((current) => {
-        if (current?.originCode === origin.originCode && current.originName === origin.originName) return current;
         const depart = new Date();
         depart.setDate(depart.getDate() + 30);
+        const sameDay = current?.depart.toDateString() === depart.toDateString();
+        if (current && sameDay && current.originCode === origin.originCode && current.originName === origin.originName) return current;
         const back = new Date(depart);
         back.setDate(back.getDate() + 7);
         return { ...origin, depart, back };
