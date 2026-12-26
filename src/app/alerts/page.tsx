@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "Free Flight Deal Alerts from New York | Flystead Travel",
   description: "Get an email when we find a cheap flight from New York, with the price, the dates and the cost of a bag.",
   alternates: { canonical: "/alerts" },
+  openGraph: {
+    title: "Free flight deal alerts from New York",
+    description: "Get an email when we find a cheap flight, with the price, the dates and the cost of a bag.",
+    siteName: "Flystead Travel",
+    type: "website",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Flystead Travel" }],
+  },
 };
 
 export default function AlertsPage() {
