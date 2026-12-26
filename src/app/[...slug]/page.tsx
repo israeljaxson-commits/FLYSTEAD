@@ -36,6 +36,7 @@ const pages: Record<string, Page> = {
     copy: [
       "Flystead has no accounts, sign-up forms or payment forms.",
       "Our flight search is provided by Travelpayouts. Travelpayouts, and the partner sites you open from it, may use cookies or similar technology to run the search and record referrals. Their own privacy policies apply.",
+      "We use Vercel Web Analytics to count visits and see which pages are popular. It works without third-party cookies. It records details such as the page, the site you came from, your approximate location, and your device and browser type.",
       "Our hosting provider (Vercel) and image provider (Unsplash) may receive standard technical data, such as your IP address and browser type, when a page loads.",
       "We don't sell personal information. You can block or delete cookies in your browser settings, but some parts of the flight search may stop working.",
       "Last updated December 26, 2026.",
