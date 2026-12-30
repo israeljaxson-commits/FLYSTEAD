@@ -25,6 +25,8 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  // Proves to Pinterest that we own this site. Removing it can disconnect the account.
+  other: { "p:domain_verify": "21abc1c5404ce8045e21b3e2e9074589" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
